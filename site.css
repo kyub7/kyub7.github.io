@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #211e22;
+  background: #faf9f7;
+  --muted: #575358;
+  --rule: #d5d0cd;
+  --accent: #994029;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible, button:focus-visible { outline: 3px solid #1478a0; outline-offset: 4px; }
+.shell { width: min(72rem, calc(100% - clamp(2.5rem, 9vw, 8rem))); margin-inline: auto; }
+.skip-link { position: absolute; top: .75rem; left: .75rem; z-index: 3; padding: .6rem; background: white; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.masthead, .footer, nav { display: flex; align-items: center; justify-content: space-between; }
+.masthead { min-height: 5.2rem; border-bottom: 1px solid var(--rule); }
+.wordmark { font-size: 1.55rem; font-weight: 800; letter-spacing: -.085em; text-decoration: none; }
+nav { gap: clamp(1.1rem, 3vw, 2.1rem); }
+nav a { padding-block: .5rem; font-size: .95rem; font-weight: 600; text-decoration: none; }
+nav a:hover, .demo-link:hover { text-decoration: underline; }
+
+.intro {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.1rem, 7vw, 6.4rem);
+}
+.discipline { margin: 0 0 1.3rem; color: var(--accent); font-size: .95rem; font-weight: 650; }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font-size: clamp(5.1rem, 8.4vw, 7.7rem); font-weight: 650; line-height: .86; letter-spacing: -.085em; }
+.intro-text { max-width: 32ch; margin: 1.8rem 0 1.6rem; color: var(--muted); font-size: clamp(1.12rem, 1.5vw, 1.28rem); line-height: 1.48; }
+.primary-link { display: inline-block; padding: .76rem 1.18rem; border-radius: .35rem; background: #242025; color: white; font-size: .96rem; font-weight: 650; text-decoration: none; }
+.primary-link:hover { background: #47363d; }
+
+.excerpt { overflow: hidden; min-width: 0; border: 1px solid #2f2635; border-radius: .55rem; background: #1d1922; color: #faf7fa; }
+.excerpt-toolbar, figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.excerpt-toolbar { min-height: 3.5rem; padding: .5rem clamp(.8rem, 2.2vw, 1.5rem); }
+.demo-link { font-size: .88rem; font-weight: 650; text-decoration: none; }
+.tracks { display: flex; gap: .25rem; }
+.tracks button { min-height: 2.3rem; padding: .35rem .65rem; border: 1px solid transparent; border-radius: .25rem; background: transparent; color: #cec5d2; font-size: .875rem; }
+.tracks button[aria-pressed="true"] { background: #3c3442; color: #fff; }
+.tracks button:hover { border-color: #827486; }
+.spectrum { position: relative; overflow: hidden; background: #151221; }
+.spectrum img { display: block; width: 100%; height: auto; }
+.playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #fdf9e8; box-shadow: 0 0 .2rem #201922; }
+figcaption { padding: 1.05rem clamp(.8rem, 2.2vw, 1.5rem) 1.15rem; }
+.track-title { font-weight: 650; font-size: clamp(1.25rem, 1.9vw, 1.5rem); letter-spacing: -.04em; }
+.track-credit { margin-top: .25rem; color: #c7becb; font-size: .875rem; }
+.play-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.7rem; min-width: 7.4rem; padding: .5rem .85rem; border: 1px solid #675b6c; border-radius: 2rem; background: transparent; color: white; font-size: .9rem; font-weight: 600; }
+.play-toggle:hover { background: #382f3d; }
+.play-symbol { display: inline-block; width: 0; height: 0; border-block: .31rem solid transparent; border-left: .5rem solid currentColor; }
+.play-toggle.is-playing .play-symbol { width: .5rem; height: .68rem; border: 0; border-inline: .17rem solid currentColor; }
+.excerpt audio { display: block; width: calc(100% - 2rem); margin: 0 1rem 1rem; }
+.player-status { margin: 0 1.5rem 1rem; font-size: .9rem; }
+
+.projects { border-top: 1px solid var(--rule); padding-top: clamp(2rem, 4vw, 3rem); scroll-margin-top: 1.5rem; }
+.projects h2 { margin-bottom: 1.6rem; font-size: clamp(2.25rem, 4.2vw, 3.5rem); font-weight: 600; letter-spacing: -.07em; line-height: 1.04; }
+.project { display: grid; grid-template-columns: 1.05fr 1.55fr .8fr; align-items: baseline; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+.project h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.15; font-weight: 600; letter-spacing: -.05em; }
+.project p { color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.project-link { justify-self: end; color: var(--accent); font-weight: 650; font-size: .95rem; text-decoration-thickness: 1px; }
+.project-link:hover { text-decoration-thickness: 2px; }
+.footer { margin-top: clamp(2.5rem, 5vw, 4rem); padding-block: 1.6rem 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+.footer > span { font-weight: 650; color: #211e22; }
+.footer a { font-weight: 500; font-size: .9rem; }
+
+@media (max-width: 49rem) {
+  .intro { grid-template-columns: 1fr; gap: 2rem; }
+  h1 { font-size: clamp(4rem, 12vw, 6.5rem); line-height: .95; }
+  h1 br { display: none; }
+  .intro-text { max-width: 38ch; margin-block: 1.1rem 1.3rem; }
+  .discipline { margin-bottom: .9rem; }
+  .excerpt { max-width: 39rem; width: 100%; }
+  .project { grid-template-columns: 1fr 1.4fr; gap: .65rem 1.5rem; }
+  .project-link { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 34rem) {
+  .masthead { min-height: 4.25rem; }
+  .intro { padding-block: 2.6rem; }
+  .project { display: block; padding-block: 1.3rem; }
+  .project p { margin: .45rem 0 .65rem; }
+  .footer { align-items: flex-start; gap: .5rem; }
+  .footer nav { align-items: flex-end; flex-direction: column; gap: .15rem; }
+  .footer a { padding-block: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playhead { display: none; }
+}

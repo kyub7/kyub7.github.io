@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kyubin Park makes music and builds audio software. Explore Dossie Online, Deconstruct and Proper Shuffle.">
+  <meta name="theme-color" content="#faf9f7">
+  <meta property="og:title" content="Kyubin Park">
+  <meta property="og:description" content="Music, audio software and selected projects from the developer behind Dossie.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kyub7.github.io/">
+  <meta property="og:image" content="https://kyub7.github.io/assets/mix-spectrum.webp">
+  <meta property="og:image:alt" content="Spectrogram of a passage from City Dreams, shown in the Deconstruct demo.">
+  <link rel="canonical" href="https://kyub7.github.io/">
+  <link rel="me" href="https://github.com/kyub7">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="player.js" defer></script>
+  <title>Kyubin Park · Music and audio software</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="/" aria-label="Kyubin Park home">kyub7</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/kyub7" rel="me">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="name">
+      <div class="intro-copy">
+        <p class="discipline">Software developer &amp; music producer</p>
+        <h1 id="name">Kyubin <br>Park</h1>
+        <p class="intro-text">I build tools for finding sounds, taking recordings apart and rediscovering the music I’ve saved.</p>
+        <a class="primary-link" href="https://dossie.app/">Visit Dossie</a>
+      </div>
+      <figure class="excerpt">
+        <div class="excerpt-toolbar">
+          <a class="demo-link" href="https://dossie.app/deconstruct/">Deconstruct</a>
+          <div id="tracks" class="tracks" role="group" aria-label="Choose a stem" hidden>
+            <button type="button" data-track="mix" aria-pressed="true">Full mix</button>
+            <button type="button" data-track="kick" aria-pressed="false">Isolated kick</button>
+          </div>
+        </div>
+        <div class="spectrum">
+          <img id="spectrum-image" src="assets/mix-spectrum.webp" width="1120" height="560" alt="Spectrogram of the full mix from City Dreams.">
+          <div id="playhead" class="playhead" aria-hidden="true" hidden></div>
+        </div>
+        <figcaption>
+          <div>
+            <p class="track-title">City Dreams</p>
+            <p class="track-credit">Dead Robot · CC0 · 4.8 s</p>
+          </div>
+          <button id="play-toggle" class="play-toggle" type="button" hidden>
+            <span class="play-symbol" aria-hidden="true"></span>
+            <span id="play-label">Play excerpt</span>
+          </button>
+        </figcaption>
+        <audio id="excerpt-audio" controls preload="none" src="assets/mix.mp3" aria-label="City Dreams, full mix">
+          <a href="assets/mix.mp3">Listen to the full mix</a>
+        </audio>
+        <p id="player-status" class="player-status" role="status" hidden></p>
+      </figure>
+    </section>
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <article class="project">
+        <h3>Dossie Online</h3>
+        <p>Start with one sample and follow it to similar sounds. The public catalogue is free to search and preview.</p>
+        <a class="project-link" href="https://dossie.app/online/">Browse samples</a>
+      </article>
+      <article class="project">
+        <h3>Deconstruct</h3>
+        <p>Solo the drums in a mix, isolate the kick, then hear what changes when another sample plays the same pattern.</p>
+        <a class="project-link" href="https://dossie.app/deconstruct/">Open stem demo</a>
+      </article>
+      <article class="project">
+        <h3>Proper Shuffle</h3>
+        <p>Give your Spotify Liked Songs a new play order, space out artists and save the shuffles you want to keep. Invite-only beta.</p>
+        <a class="project-link" href="https://dossie.app/proper-shuffle/">Visit player</a>
+      </article>
+      <article class="project">
+        <h3>Dossie for Windows</h3>
+        <p>A desktop app I’m building to search and audition the samples in your own folders.</p>
+        <a class="project-link" href="https://dossie.app/windows/">See Windows preview</a>
+      </article>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <span>Kyubin Park</span>
+    <nav aria-label="Footer navigation">
+      <a href="https://github.com/kyub7" rel="me">@kyub7 on GitHub</a>
+      <a href="https://github.com/kyub7/dossier-releases">Dossie release tracker</a>
+    </nav>
+  </footer>
+</body>
+</html>
